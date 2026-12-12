@@ -1,0 +1,6 @@
+temp/*.csv
+training_set/cats/*.jpg
+training_set/cats/*.png
+training_set/dogs/*.jpg
+training_set/dogs/*.png
+my_functions.so
