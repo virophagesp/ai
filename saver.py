@@ -6,6 +6,7 @@ import numpy as np
 import os
 import PIL
 import time
+import sys
 
 # Function to load and preprocess image from file using C library
 def load_and_preprocess_image(file_path):
@@ -58,33 +59,27 @@ rgb = ctypes.CDLL(c_file)
 # Other variable to record how long this will take to load C functions
 Recordend1 = time.time() - RecordStart1
 
-# Input classes and number of images from the user
-loop = True
-while loop:
-  #try:
-    # Get the class folder names
-    class1 = input("Enter the name of the first class folder: ")
-    class2 = input("Enter the name of the second class folder: ")
+# Input classes from the user
+class1 = input("Enter the name of the first class folder: ")
+class2 = input("Enter the name of the second class folder: ")
 
-    # Get the number of images in each class folder (smaller number)
-    number_images = min(len(os.listdir("training_set/" + class1)), len(os.listdir("training_set/" + class2)))
+# Get the number of images in each class folder (smaller number)
+number_images = min(len(os.listdir("training_set/" + class1)), len(os.listdir("training_set/" + class2)))
 
-    if number_images < 1:
-      print(0/0)
+if number_images < 1:
+  print("Sorry, something went wrong.")
+  print("Please make sure you provide valid folder names and that images are named correctly.\n")
+  sys.exit()
 
-    # Variable to record how long this will take to load and process images
-    RecordStart2 = time.time()
+# Variable to record how long this will take to load and process images
+RecordStart2 = time.time()
 
-    # process and save images from the class folders
-    load_images_in_batches("training_set/" + class1, class1, number_images)
-    load_images_in_batches("training_set/" + class2, class2, number_images)
+# process and save images from the class folders
+load_images_in_batches("training_set/" + class1, class1, number_images)
+load_images_in_batches("training_set/" + class2, class2, number_images)
 
-    # Other variable to record how long this will take to load and process images
-    Recordend2 = time.time() - RecordStart2
-    minutes = int((Recordend1 + Recordend2) / 60 * 100) / 100
-    print(f"the smaller number of images one folder is {number_images}")
-    print(f"This took {minutes} minutes")  # Print the amount of minutes it took with 2 decimal places
-    loop = False
-  #except:
-  #  print("Sorry, something went wrong.")
-  #  print("Please make sure you provide valid folder names and that images are named correctly.\n")
+# Other variable to record how long this will take to load and process images
+Recordend2 = time.time() - RecordStart2
+minutes = int((Recordend1 + Recordend2) / 60 * 100) / 100
+print(f"the smaller number of images one folder is {number_images}")
+print(f"This took {minutes} minutes")  # Print the amount of minutes it took with 2 decimal places
