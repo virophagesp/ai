@@ -13,8 +13,6 @@ def load_and_preprocess_image(file_path):
     image = cv2.imread(file_path, cv2.IMREAD_GRAYSCALE)
     image = cv2.resize(image, (100, 100))
     image = image / 255.0
-    image = np.expand_dims(image, axis=-1)
-    image = np.expand_dims(image, axis=0)
     return image
 
 def load_images_in_batches(image_folder, Class, batch_size):
